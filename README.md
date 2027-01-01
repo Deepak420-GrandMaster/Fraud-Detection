@@ -1,66 +1,77 @@
-🚀 Fraud Detection using Machine Learning
+# Fraud Detection
 
-📌 Overview
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white) ![MIT License](https://img.shields.io/badge/MIT%20License-green)
 
-Fraud detection isn’t just about building a model, it’s about handling imbalance, uncertainty, and evolving patterns.
+Which model is best at spotting stolen credit cards? I compared five of them on **284,807 real card payments**. Only 492 of those were fraud, which is about 1 in 580.
 
-In this project, I built a system combining supervised and unsupervised learning to simulate how real-world fraud detection systems operate.
+![Precision and recall of five models](images/model-comparison.png)
 
-👉 Focus: Detect both known fraud patterns and unknown anomalies
+**Jump to:** [Why accuracy lies](#why-accuracy-lies) · [Results](#results) · [What I learned](#what-i-learned) · [Run it](#run-it)
 
-⚙️ Approach
-🔹 Supervised Learning
+## Why accuracy lies
 
-Logistic Regression
+A model that says "nothing is fraud" would be right 99.8% of the time and catch nobody. So I measure two other things:
 
-Random Forest
+- **Precision:** when the alarm rings, how often is it really fraud?
+- **Recall:** out of all the fraud, how much did we catch?
 
-✔ Detects known fraud patterns
-✔ Higher precision
+## Results
 
-🔹 Unsupervised Learning
+Every model was tested on the same 56,962 payments it had never seen. 98 of them were fraud.
 
-Isolation Forest
+| Model | Learns from labels? | Precision | Recall | F1 |
+|---|---|---|---|---|
+| **Random Forest** | Yes | 0.97 | 0.77 | **0.86** |
+| Neural network | Yes | 0.88 | 0.78 | 0.83 |
+| Logistic Regression | Yes | 0.86 | 0.60 | 0.71 |
+| One-Class SVM | No | 0.09 | 0.61 | 0.15 |
+| Isolation Forest | No | 0.07 | 0.78 | 0.12 |
 
-One-Class SVM
+<details>
+<summary><b>What that means in real payments</b></summary>
 
-✔ Detects unknown or new fraud
-✔ Higher recall
+<br>
 
-📊 Model Comparison
+| Model | Fraud caught | Fraud missed | False alarms |
+|---|---|---|---|
+| Random Forest | 75 | 23 | 2 |
+| Logistic Regression | 59 | 39 | 10 |
+| Isolation Forest | 76 | 22 | 1,081 |
 
-<img width="1084" height="632" alt="image" src="https://github.com/user-attachments/assets/5fcbbd0a-17d0-41fc-b20f-7dcffdefc9ed" />
+Random Forest and Isolation Forest catch almost the same amount of fraud. But Isolation Forest also bothers 1,081 honest customers.
 
+</details>
 
+<details>
+<summary><b>I also tried K-Means. It did not work</b></summary>
 
-📈 Key Results
-Model	              Precision	      Recall	    F1 Score
-Logistic Regression	0.85	           0.78	       0.81
-Random Forest     	0.92	           0.88	       0.90
-Isolation Forest  	0.30	           0.65	       0.41
-One-Class SVM	      0.09	           0.61	       0.15
+<br>
 
-🧠 Key Insights
+K-Means split the payments into two groups, but the groups had little to do with fraud. Its precision was 0.003. I kept it in the notebook because a failed idea is still useful to know about.
 
-Accuracy (~99%) is misleading due to class imbalance
+</details>
 
-Precision vs Recall tradeoff is critical
+## What I learned
 
-Classification models → better for known fraud
+- **Labels matter.** Models that learn from past fraud raise far fewer false alarms.
+- **Models without labels still have a job.** They can flag strange payments that don't look like any fraud we have seen before.
+- **A real system would use both,** and a person would check the alarms from the second group.
 
-Anomaly detection → better for unknown fraud
+## Run it
 
-Best systems combine both
+1. Download `creditcard.csv` from [Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) and put it in this folder.
+2. Install the tools: `pip install pandas numpy scikit-learn tensorflow seaborn matplotlib`
+3. Run `python compare_models.py`
 
+| File | What it does |
+|---|---|
+| `fraud_detection_ml_learning.py` | The notebook as a script: neural network, Isolation Forest, K-Means and One-Class SVM |
+| `compare_models.py` | Trains Random Forest, Logistic Regression and Isolation Forest on the same split |
+| `Fraud Detection ML Learning - Colab.pdf` | The notebook with its results |
 
-🛠️ Tech Stack
+---
 
-Python
-
-Pandas
-
-NumPy
-
-Scikit-learn
-
-Matplotlib
+<p align="center">
+  👨‍💻 <b>Created by Deepak Prajapati</b><br>
+  <a href="https://deepak420-grandmaster.github.io/Deepak_Prajapati_portfolio.github.io/">Portfolio</a> · <a href="https://www.linkedin.com/in/deepak-prajapati-695963204">LinkedIn</a> · <a href="https://github.com/Deepak420-GrandMaster">GitHub</a>
+</p>
