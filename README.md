@@ -69,6 +69,10 @@ K-Means split the payments into two groups, but the groups had little to do with
 | `compare_models.py` | Trains Random Forest, Logistic Regression and Isolation Forest on the same split |
 | `Fraud Detection ML Learning - Colab.pdf` | The notebook with its results |
 
+## License
+
+MIT. See [LICENSE](LICENSE).
+
 ---
 
 <p align="center">
